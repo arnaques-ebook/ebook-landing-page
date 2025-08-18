@@ -1350,10 +1350,47 @@
             console.log('showPaymentModal appelée');
             const modal = document.getElementById('paymentModal');
             if (modal) {
+                // Réinitialiser le contenu original de la modal
+                resetModalContent();
                 modal.style.display = 'flex';
                 document.body.style.overflow = 'hidden';
             } else {
                 console.error('Modal non trouvée');
+            }
+        }
+
+        function resetModalContent() {
+            console.log('resetModalContent appelée');
+            const modal = document.getElementById('paymentModal');
+            const modalContent = modal.querySelector('.modal-content');
+            if (modalContent) {
+                modalContent.innerHTML = `
+                    <span class="modal-close" onclick="closePaymentModal()">&times;</span>
+                    <h3>Choisissez votre mode de paiement</h3>
+                    <p style="text-align: center; color: var(--text-gray); margin-bottom: 20px;">
+                        Sélectionnez la méthode de paiement qui vous convient le mieux
+                    </p>
+                    
+                    <div class="payment-options">
+                        <div class="payment-option" onclick="payByCard()">
+                            <div class="payment-icon">💳</div>
+                            <div>
+                                <strong>Paiement par Carte</strong>
+                                <p>Visa, MasterCard - Paiement sécurisé immédiat</p>
+                            </div>
+                        </div>
+                        
+                        <div class="payment-option" onclick="payByPaypal()">
+                            <div class="payment-icon">💰</div>
+                            <div>
+                                <strong>Paiement PayPal</strong>
+                                <p>Contactez-nous pour un paiement via PayPal</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                console.error('modalContent non trouvé dans resetModalContent');
             }
         }
 
@@ -1384,6 +1421,23 @@
             if (modalContent) {
                 modalContent.innerHTML = `
                     <span class="modal-close" onclick="closePaymentModal()">&times;</span>
+                    <div style="margin-bottom: 20px;">
+                        <button onclick="resetModalContent()" style="
+                            background: var(--light-gray);
+                            border: 1px solid var(--text-gray);
+                            border-radius: 6px;
+                            padding: 8px 15px;
+                            font-size: 0.9rem;
+                            color: var(--dark-gray);
+                            cursor: pointer;
+                            transition: var(--transition);
+                            display: flex;
+                            align-items: center;
+                            gap: 5px;
+                        " onmouseover="this.style.background='var(--white)'" onmouseout="this.style.background='var(--light-gray)'">
+                            ← Retour aux options de paiement
+                        </button>
+                    </div>
                     <h3>Paiement PayPal</h3>
                     <p style="margin-bottom: 30px; color: var(--text-gray);">
                         Contactez-nous via l'une de ces plateformes pour effectuer votre paiement PayPal (9,99€) :
@@ -1512,5 +1566,4 @@
         console.log('JavaScript chargé avec succès !');
     </script>
 </body>
-
 </html>
